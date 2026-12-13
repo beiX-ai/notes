@@ -1,0 +1,15 @@
+# 操作系统生成
+Thumbs.db
+.DS_Store
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# 临时与日志
+*.tmp
+*.log
+
+# Python 示例产生的缓存
+__pycache__/
+*.pyc
