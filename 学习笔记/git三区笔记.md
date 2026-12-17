@@ -12,7 +12,7 @@
 
 ## 流程图
 
-![Git 三区流程图](./git三区流程图.svg)
+![Git 三区流程图](../图片/git三区流程图.svg)
 
 ## Mermaid 版本（可直接改文字）
 
@@ -28,4 +28,4 @@ flowchart LR
     LR -->|git push| RR
 ```
 
-> 图片版在 `git三区流程图.svg`，用浏览器直接打开就能看；Mermaid 版在 GitHub、Typora 等支持 Mermaid 的地方会自动渲染成图。
+> 图片版在 `../图片/git三区流程图.svg`，用浏览器直接打开就能看；Mermaid 版在 GitHub、Typora 等支持 Mermaid 的地方会自动渲染成图。

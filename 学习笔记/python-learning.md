@@ -132,7 +132,7 @@ def order(main, drink='可乐', *sides, spicy=False, **notes):
 order('米饭', '果汁', '薯条', '沙拉', spicy=True, coupon='A', address='家')
 ```
 
-![函数参数传递图：order()](./函数参数绑定图.svg)
+![函数参数传递图：order()](../图片/函数参数绑定图.svg)
 
 输出及类型：
 
