@@ -149,3 +149,143 @@ order('米饭', '果汁', '薯条', '沙拉', spicy=True, coupon='A', address='�
 7.函数为什么要「一件事只做一件事」？
 
 **一个函数应该只负责一个明确职责**，不要试图一次做很多事。一个函数负责很多事，会有这些麻烦：**没法复用**、**没法单独测试**、**一改全改**、**不好找 bug**。判断标准：如果介绍一个函数时要说“它先……然后……再……”，那它多半做了好几件事。
+
+# 六、字符串和编码
+
+1.字符编码
+
+| 字符  | ASCII    | Unicode           | UTF-8                      |
+| --- | -------- | ----------------- | -------------------------- |
+| A   | 01000001 | 00000000 01000001 | 01000001                   |
+| 中   |          | 01001110 00101101 | 11100100 10111000 10101101 |
+
+2.字符串
+
+`ord()`函数获取字符的整数表示，即相应编码，通常是Unicode编码的，`chr()`函数把编码转换为对应的字符。
+
+`str`是Python的字符串类型，`bytes`是字节串，他们在中文有更明显不同。
+
+```
+s = 'ABC'
+b = b'ABC'
+print(type(s))   # <class 'str'>
+print(type(b))   # <class 'bytes'>
+print(len(s))    # 3，3 个字符
+print(len(b))    # 3，3 个字节
+print(s[0])      # 'A'，字符串
+print(b[0])      # 65，整数（字节值）
+```
+
+以Unicode表示的`str`通过`encode()`方法可以编码为指定的`bytes`，`bytes`通过`decode()`方法可以编码为指定的
+
+`str``
+
+`%`运算符就是用来格式化字符串的。在字符串内部，`%s`表示用字符串替换，`%d`表示用整数替换，有几个`%?`占位符，后面就跟几个变量或者值，顺序要对应好。如果只有一个`%?`，括号可以省略。有些时候，字符串里面的`%`是一个普通字符,这个时候就需要转义，用`%%`来表示一个`%`
+
+| 占位符 | 替换内容   |
+| --- | ------ |
+| %d  | 整数     |
+| %f  | 浮点数    |
+| %s  | 字符串    |
+| %x  | 十六进制整数 |
+
+3.常用字符串方法表
+
+`upper()` / `lower()`：转大写 / 小写
+
+```
+s = 'Hello Python'
+print(s.upper())  # HELLO PYTHON
+print(s.lower())  # hello python
+print(s)          # Hello Python，原字符串没变 
+print('ABC'.lower() == 'abc'.lower())  # True
+```
+
+`strip()`：去首尾空白
+
+```
+s = ' hello '
+print(s.strip())    # 'hello'
+print(s.lstrip())   # 'hello  '，只去左边
+print(s.rstrip())   # '  hello'，只去右边
+print('***hello***'.strip('*'))  # 'hello'
+```
+
+`split()`：按分隔符拆成列表
+
+```
+s = 'a,b,c'
+print(s.split(','))      # ['a', 'b', 'c']
+print('a b    c'.split())  # ['a', 'b', 'c']，不传参数按空白拆
+print('a,b,c,d'.split(',', 2))  # ['a', 'b', 'c,d']
+```
+
+`join()`：把列表拼成字符串
+
+```
+parts = ['a', 'b', 'c']
+print(','.join(parts))   # 'a,b,c'
+print(''.join(parts))    # 'abc'
+print('-'.join(parts))   # 'a-b-c'
+print(','.join([1, 2, 3]))  # 会报错，整数不能直接 join
+print(','.join(map(str, [1, 2, 3])))  # '1,2,3'
+```
+
+`replace()`：替换
+
+```
+s = 'I like cat, cat is cute'
+print(s.replace('cat', 'dog'))      # I like dog, dog is cute 
+print('cat cat cat'.replace('cat', 'dog', 2))     # dog dog cat
+```
+
+`find()`：查找位置,`find()` 找不到返回 `-1`；`index()` 找不到会报错。
+
+```
+s = 'hello python'
+print(s.find('python'))  # 6，从 0 开始数
+print(s.find('java'))    # -1，找不到
+print(s.find('l'))       # 2，第一次出现的位置 
+print(s.find('l', 3))    # 3，从索引 3 开始找
+```
+
+`count()`：统计次数
+
+```
+s = 'banana'
+print(s.count('a'))   # 3
+print(s.count('na'))  # 2
+print(s.count('x'))   # 0 
+print(s.count('a', 2, 5))  # 1  在索引 2 到 5 之间数,包括索引2但不包括索引5，即'nan'
+```
+
+`startswith()` / `endswith()`：判断开头 / 结尾
+
+```
+s = 'report.pdf'
+print(s.startswith('report'))  # True
+print(s.endswith('.pdf'))      # True
+print(s.endswith('.txt'))      # False 
+print('image.png'.endswith(('.jpg', '.png')))  # True，任意一个都行
+```
+
+`translate()`: 替换，本身不能直接手写“把 A 换成 B”，通常要配合 `str.maketrans()` 先生成映射表。
+
+```
+table = str.maketrans("abc", "123")
+s = "aabbcc"
+print(s.translate(table))   # 112233
+```
+
+`string.punctuation`：常用英文标点字符集合，常配合 `translate` 删除
+
+```
+import string
+table = str.maketrans("", "", string.punctuation)
+text = "Hello, world!"
+print(text.translate(table))   # Hello world
+```
+
+补充：`sorted(...)`：排序，按`key`排
+
+
