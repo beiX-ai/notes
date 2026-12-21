@@ -288,4 +288,54 @@ print(text.translate(table))   # Hello world
 
 补充：`sorted(...)`：排序，按`key`排
 
+# 七、**索引、切片、负索引**
 
+1.list
+
+list，列表，是一种有序的集合，可以随时添加和删除其中的元素，用`[' ',' ',' ']`。`len()`函数可以获得list元素的个数。
+
+list索引是从`0`开始的，如果要取最后一个元素，除了计算索引位置外，还可以用`-1`做索引，直接获取最后一个元素。
+
+| 代码       | 作用            | 例子                                                                                                                                       |
+|:--------:|:-------------:|:----------------------------------------------------------------------------------------------------------------------------------------:|
+| append（） | 往list中追加元素到末尾 | \>\>\> classmates = \['Michael', 'Bob', 'Tracy'\]
+>>> classmates.append('Adam')<br>>>> classmates<br>['Michael', 'Bob', 'Tracy', 'Adam'] |
+| insert（） | 把元素插入到指定的位置   | \>\>\> classmates.insert(1, 'Jack')<br/>\>\>\> classmates<br/>\['Michael', 'Jack', 'Bob', 'Tracy', 'Adam'\]                              |
+| pop（）    | 删除list末尾的元素   | \>\>\> classmates.pop()<br/>'Adam'<br/>\>\>\> classmates<br/>\['Michael', 'Jack', 'Bob', 'Tracy'\]                                       |
+| pop(i)   | 删除指定位置的元素     | \>\>\> classmates.pop(1)<br/>'Jack'<br/>\>\>\> classmates<br/>\['Michael', 'Bob', 'Tracy'\]                                              |
+
+要把某个元素替换成别的元素，可以直接赋值给对应的索引位置。list里面的元素的数据类型也可以不同，list元素也可以是另一个list。list可以是一个二维或更多维数组
+
+如果一个list中一个元素也没有，就是一个空的list，它的长度为0：
+
+```plain
+>>> L = []
+>>> len(L)
+0
+```
+
+2.tuple
+
+tuple，元组，一旦初始化就不能修改，因为tuple不可变，所以代码更安全。
+
+如果要定义一个空的tuple，可以写成`()`。定义一个只有1个元素的tuple时要加一个逗号`,`。Python在显示只有1个元素的tuple时，也会加一个逗号`,`，以免你误解成数学计算意义上的括号。
+
+```plain
+>>> t = (1,)
+>>> t
+(1,)
+```
+
+tuple的元素中可以是list列表，这个list列表是可以变的，但list列表变时tuple元组不变。
+
+```
+L = ['a', 'b', 'c', 'd', 'e']
+L[0]     # 'a'
+L[-1]    # 'e'
+L[1:3]   # ['b', 'c']  左闭右开
+L[:2]    # ['a', 'b']
+L[2:]    # ['c', 'd', 'e']
+L[:]     # ['a', 'b', 'c', 'd', 'e']  复制一份
+L[-2:]   # ['d', 'e']
+L[::-1]  # ['e', 'd', 'c', 'b', 'a']  反转
+```
