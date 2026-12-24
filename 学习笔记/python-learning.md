@@ -382,3 +382,43 @@ set是无序不重复的。set的原理和dict一样，同样不可以放入可�
 2.sorted,排序，返回一个**新列表**，不修改原对象。`sorted()`函数可以接收一个`key`函数来实现自定义的排序，在`key`函数中可以使用`lambda`**匿名函数**。
 
 反向排序，`reverse=True`
+
+# 十、文件读写
+
+1.读文件
+
+使用Python内置的`open()`函数，传入文件名和标示符，标示符`'r'`表示读。如果文件不存在，`open()`函数就会抛出一个`IOError`的错误，如果文件打开成功，调用`read()`方法可以一次读取文件的全部内容，用一个`str`对象表示。调用`close()`方法关闭文件。
+
+文件读写时都有可能产生`IOError`，一旦出错，后面的`f.close()`就不会调用。使用`try ... finally`来实现无论是否出错都能正确地关闭文件。`with open(...) as f:` 自动关闭文件。
+
+```python
+with open('/path/to/file', 'r') as f:
+    print(f.read())
+```
+
+可以反复调用`read(size)`方法，每次最多读取size个字节的内容，调用`readline()`可以每次读取一行内容，调用`readlines()`一次读取所有内容并按行返回`list`。
+
+如果文件很小，`read()`一次性读取最方便；如果不能确定文件大小，反复调用`read(size)`比较保险；如果是配置文件，调用`readlines()`最方便。
+
+file-like Object不要求从特定类继承，只要写个`read()`方法就行；要读取二进制文件，比如图片、视频等等，用`'rb'`模式打开文件；要读取非UTF-8编码的文本文件，需要给`open()`函数传入`encoding`参数，UTF-8/GBK 编码不匹配是中文乱码/报错最常见原因
+
+```plain
+>>> f = open('/Users/michael/gbk.txt', 'r', encoding='gbk')
+>>> f.read()
+'测试'
+>>> f = open('/Users/michael/gbk.txt', 'r', encoding='gbk', errors='ignore')
+```
+
+2.写文件
+
+传入标识符`'w'`或者`'wb'`表示写文本文件或写二进制文件，**一定**要调用`close()`方法关闭文件。为避免忘记调用`close()`，**用`with`语句更保险**。
+
+```plain
+>>> f = open('/Users/michael/test.txt', 'w')
+>>> f.write('Hello, world!')
+>>> f.close()
+with open('/Users/michael/test.txt', 'w') as f:
+    f.write('Hello, world!')
+```
+
+写入特定编码的文本文件，要给`open()`函数传入`encoding`参数，将字符串自动转换成指定编码。以`'w'`模式写入文件时，如果文件已存在，会直接覆盖，可以传入`'a'`以追加（append）模式写入。
