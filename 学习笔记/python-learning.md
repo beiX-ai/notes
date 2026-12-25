@@ -422,3 +422,22 @@ with open('/Users/michael/test.txt', 'w') as f:
 ```
 
 写入特定编码的文本文件，要给`open()`函数传入`encoding`参数，将字符串自动转换成指定编码。以`'w'`模式写入文件时，如果文件已存在，会直接覆盖，可以传入`'a'`以追加（append）模式写入。
+
+# 十一、**常见异常类型**
+
+| 异常类型                | 含义        | 常见例子                     |
+| ------------------- | --------- | ------------------------ |
+| `TypeError`         | 类型不对      | `"1" + 1`、`len(123)`     |
+| `ValueError`        | 值不对       | `int("abc")`、`float("")` |
+| `NameError`         | 名字没定义     | 变量没赋值就用：`print(x)`       |
+| `IndexError`        | 索引越界      | `[1, 2][5]`              |
+| `KeyError`          | 字典键不存在    | `{"a": 1}["b"]`          |
+| `AttributeError`    | 没有这个属性/方法 | `"abc".append("d")`      |
+| `ZeroDivisionError` | 除以零       | `1 / 0`                  |
+| `SyntaxError`       | 语法错误      | `if True print(1)`（少了冒号） |
+| `IndentationError`  | 缩进错误      | `if True:` 下面的语句没有缩进     |
+| `FileNotFoundError` | 文件找不到     | `open("不存在.txt")`        |
+
+`SyntaxError` 和 `IndentationError` 是**代码运行前**就报的错；其他大多数是**运行到那一行**时才会触发；`FileNotFoundError` 是 `OSError` 的子类，也表示文件路径不对或文件不存在。
+
+
