@@ -1,4 +1,4 @@
-# 一、 **int/float/str/bool 转换**
+# 一、int/float/str/bool 转换
 
 1.==`int()`==表示数据类型为整数                                                 如：`int('2')=2、int(2)=2、int(2.5)=2、int('2.5')` 会报 `ValueError`——字符串 `“2.5”` 不能直接转 `int`，得 `int(float('2.5'))`
 
@@ -80,12 +80,13 @@ Python 里很多值能转成布尔值：
 1
 ```
 
-5.只用于整数，返回的是字符串，不是数字本身。
+5.`bin()` / `oct()` / `hex()` 只接受整数，返回的是字符串，不是数字本身：
 
-| `bin(x)` | 转二进制  | `bin(10)` → `'0b1010'` |
-| -------- | ----- | ---------------------- |
-| `oct(x)` | 转八进制  | `oct(10)` → `'0o12'`   |
-| `hex(x)` | 转十六进制 | `hex(10)` → `'0xa'`    |
+| 函数 | 作用 | 例子 |
+| --- | --- | --- |
+| `bin(x)` | 转二进制 | `bin(10)` → `'0b1010'` |
+| `oct(x)` | 转八进制 | `oct(10)` → `'0o12'` |
+| `hex(x)` | 转十六进制 | `hex(10)` → `'0xa'` |
 
 6. 参数
 
@@ -176,9 +177,7 @@ print(s[0])      # 'A'，字符串
 print(b[0])      # 65，整数（字节值）
 ```
 
-以Unicode表示的`str`通过`encode()`方法可以编码为指定的`bytes`，`bytes`通过`decode()`方法可以编码为指定的
-
-`str``
+以Unicode表示的`str`通过`encode()`方法可以编码为指定的`bytes`，`bytes`通过`decode()`方法可以解码为指定的`str`。
 
 `%`运算符就是用来格式化字符串的。在字符串内部，`%s`表示用字符串替换，`%d`表示用整数替换，有几个`%?`占位符，后面就跟几个变量或者值，顺序要对应好。如果只有一个`%?`，括号可以省略。有些时候，字符串里面的`%`是一个普通字符,这个时候就需要转义，用`%%`来表示一个`%`
 
@@ -288,7 +287,7 @@ print(text.translate(table))   # Hello world
 
 补充：`sorted(...)`：排序，按`key`排
 
-# 七、**索引、切片、负索引**
+# 七、索引、切片、负索引
 
 1.list
 
@@ -296,13 +295,12 @@ list，列表，是一种有序的集合，可以随时添加和删除其中的�
 
 list索引是从`0`开始的，如果要取最后一个元素，除了计算索引位置外，还可以用`-1`做索引，直接获取最后一个元素。
 
-| 代码       | 作用            | 例子                                                                                                                                       |
-|:--------:|:-------------:|:----------------------------------------------------------------------------------------------------------------------------------------:|
-| append（） | 往list中追加元素到末尾 | \>\>\> classmates = \['Michael', 'Bob', 'Tracy'\]
->>> classmates.append('Adam')<br>>>> classmates<br>['Michael', 'Bob', 'Tracy', 'Adam'] |
-| insert（） | 把元素插入到指定的位置   | \>\>\> classmates.insert(1, 'Jack')<br/>\>\>\> classmates<br/>\['Michael', 'Jack', 'Bob', 'Tracy', 'Adam'\]                              |
-| pop（）    | 删除list末尾的元素   | \>\>\> classmates.pop()<br/>'Adam'<br/>\>\>\> classmates<br/>\['Michael', 'Jack', 'Bob', 'Tracy'\]                                       |
-| pop(i)   | 删除指定位置的元素     | \>\>\> classmates.pop(1)<br/>'Jack'<br/>\>\>\> classmates<br/>\['Michael', 'Bob', 'Tracy'\]                                              |
+| 方法 | 作用 | 例子 |
+| --- | --- | --- |
+| `append(x)` | 往 list 末尾追加元素 | `classmates.append('Adam')` |
+| `insert(i, x)` | 在位置 i 插入元素 | `classmates.insert(1, 'Jack')` |
+| `pop()` | 删除并返回末尾元素 | `classmates.pop()` |
+| `pop(i)` | 删除并返回位置 i 的元素 | `classmates.pop(1)` |
 
 要把某个元素替换成别的元素，可以直接赋值给对应的索引位置。list里面的元素的数据类型也可以不同，list元素也可以是另一个list。list可以是一个二维或更多维数组
 
@@ -326,7 +324,7 @@ tuple，元组，一旦初始化就不能修改，因为tuple不可变，所以�
 (1,)
 ```
 
-tuple的元素中可以是list列表，这个list列表是可以变的，但list列表变时tuple元组不变。
+tuple 里的元素指向不变，但元素如果是 list，list 的内容可以改变。
 
 ```
 L = ['a', 'b', 'c', 'd', 'e']
@@ -340,7 +338,7 @@ L[-2:]   # ['d', 'e']
 L[::-1]  # ['e', 'd', 'c', 'b', 'a']  反转
 ```
 
-# 八、 dict和set
+# 八、dict 和 set
 
 1.dict，字典，dictionary，使用键-值（key-value）存储，用`d[key]`寻找与key对应的值。
 
@@ -423,7 +421,7 @@ with open('/Users/michael/test.txt', 'w') as f:
 
 写入特定编码的文本文件，要给`open()`函数传入`encoding`参数，将字符串自动转换成指定编码。以`'w'`模式写入文件时，如果文件已存在，会直接覆盖，可以传入`'a'`以追加（append）模式写入。
 
-# 十一、**常见异常类型**
+# 十一、常见异常类型
 
 | 异常类型                | 含义        | 常见例子                     |
 | ------------------- | --------- | ------------------------ |
@@ -439,5 +437,4 @@ with open('/Users/michael/test.txt', 'w') as f:
 | `FileNotFoundError` | 文件找不到     | `open("不存在.txt")`        |
 
 `SyntaxError` 和 `IndentationError` 是**代码运行前**就报的错；其他大多数是**运行到那一行**时才会触发；`FileNotFoundError` 是 `OSError` 的子类，也表示文件路径不对或文件不存在。
-
 
