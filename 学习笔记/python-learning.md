@@ -438,7 +438,9 @@ with open('/Users/michael/test.txt', 'w') as f:
 
 `SyntaxError` 和 `IndentationError` 是**代码运行前**就报的错；其他大多数是**运行到那一行**时才会触发；`FileNotFoundError` 是 `OSError` 的子类，也表示文件路径不对或文件不存在。
 
-# 十二、类和函数的区别
+# 十二、面向对象编程
+
+## （一）、类和函数的区别
 
 1.类是创建实例的模板，而实例则是一个一个具体的对象，各个实例拥有的数据都互相独立，互不影响。
 
@@ -470,3 +472,30 @@ class Student(object):
 | 主要回答  | “怎么做这件事”        | “这类东西长什么样、能干什么”         |
 
 类里的方法本质上也是函数，只是挂在类/对象上，需要通过对象调用
+
+## （二）、继承
+
+1.当我们定义一个class的时候，可以从某个现有的class继承，新的class称为子类（Subclass），而被继承的class称为基类、父类或超类（Base class、Super class）。父类已经编写了一个class时，子类可以使用**`run()`方法**直接打印。判断一个变量是否是某个类型可以用`isinstance()`判断。
+
+```python
+class Animal(object):
+    def run(self):
+        print('Animal is running...')
+class Dog(Animal):
+    def run(self):
+        print('Dog is running...')
+
+class Cat(Animal):
+    def run(self):
+        print('Cat is running...') 
+Dog is running...
+Cat is running...
+```
+
+2.多态：在父类下新增子类时，不必对其他子类做修改。
+
+3.对于静态语言（例如Java）来说，如果需要传入`Animal`类型，则传入的对象必须是`Animal`类型或者它的子类，否则，将无法调用`run()`方法。对于Python这样的动态语言来说，则不一定需要传入`Animal`类型。
+
+4.为什么拆文件：让职责更清楚，看文件名就知道去哪找代码，不会在一个大文件里来回翻；避免文件太长；可以在不同的文件同时工作，方便多人/多任务协作；方便测试和排错；方便添加新代码。
+
+
