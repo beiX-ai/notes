@@ -475,7 +475,7 @@ class Student(object):
 
 ## （二）、继承
 
-1.当我们定义一个class的时候，可以从某个现有的class继承，新的class称为子类（Subclass），而被继承的class称为基类、父类或超类（Base class、Super class）。父类已经编写了一个class时，子类可以使用**`run()`方法**直接打印。判断一个变量是否是某个类型可以用`isinstance()`判断。
+1.当我们定义一个class的时候，可以从某个现有的class继承，新的class称为子类（Subclass），而被继承的class称为基类、父类或超类（Base class、Super class）。**子类会继承父类的方法；如果子类没重写 `run()`，调用时用父类的版本；重写了就用子类的版本（多态）**判断一个变量是否是某个类型可以用`isinstance()`判断。
 
 ```python
 class Animal(object):
@@ -488,14 +488,18 @@ class Dog(Animal):
 class Cat(Animal):
     def run(self):
         print('Cat is running...') 
-Dog is running...
-Cat is running...
+d = Dog()
+d.run()
+c = Cat()
+c.run()
 ```
 
 2.多态：在父类下新增子类时，不必对其他子类做修改。
 
 3.对于静态语言（例如Java）来说，如果需要传入`Animal`类型，则传入的对象必须是`Animal`类型或者它的子类，否则，将无法调用`run()`方法。对于Python这样的动态语言来说，则不一定需要传入`Animal`类型。
 
-4.为什么拆文件：让职责更清楚，看文件名就知道去哪找代码，不会在一个大文件里来回翻；避免文件太长；可以在不同的文件同时工作，方便多人/多任务协作；方便测试和排错；方便添加新代码。
+## （三）、为什么拆文件
+
+让职责更清楚，看文件名就知道去哪找代码，不会在一个大文件里来回翻；避免文件太长；可以在不同的文件同时工作，方便多人/多任务协作；方便测试和排错；方便添加新代码。
 
 
