@@ -502,4 +502,19 @@ c.run()
 
 让职责更清楚，看文件名就知道去哪找代码，不会在一个大文件里来回翻；避免文件太长；可以在不同的文件同时工作，方便多人/多任务协作；方便测试和排错；方便添加新代码。
 
+# 十三、JSON
+
+`.json.dumps(obj)`把Python对象变成一个JSON，`json.loads(s)`把JSON的字符串反序列化。`dump(obj,f)`方法可以直接把JSON写入一个`file-like Object`，`load(f)`方法从`file-like Object`中读取字符串并反序列化。末尾的 **s** 表示 **string（字符串）**。
+
+| JSON类型     | Python类型   |
+| ---------- | ---------- |
+| {}         | dict       |
+| []         | list       |
+| "string"   | str        |
+| 1234.56    | int或float  |
+| true/false | True/False |
+| null       | None       |
+
+2.
+
 

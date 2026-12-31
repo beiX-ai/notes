@@ -1,0 +1,12 @@
+{
+    "language": "zh",
+    "paths": {
+        "input_dir": "data",
+        "output_dir": "output"
+    },
+    "api": {
+        "base_url": "https://api.example.com/v1",
+        "model": "demo-model",
+        "timeout": 30
+    }
+}
